@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 카운트다운</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Inter 폰트를 기본으로 사용합니다 */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* 배경 이미지 설정 (새로운 안정적인 URL로 변경) */
+            background-image: url('https://images.unsplash.com/photo-1531367501365-2d333a44b1a6?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* 각 카운트다운 박스의 최소 너비를 설정하여 레이아웃이 깨지는 것을 방지합니다 */
+        .timer-box {
+            min-width: 90px;
+        }
+        /* 텍스트에 그림자 효과를 주어 가독성을 높입니다 */
+        .text-shadow {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- 배경 위에 반투명 오버레이를 추가하여 텍스트 가독성을 확보합니다 -->
+    <div class="bg-black bg-opacity-60 min-h-screen flex items-center justify-center p-4">
+        <div class="flex flex-col gap-16">
+            <!-- 뱀피르 론칭 카운트다운 -->
+            <div class="text-center">
+                <!-- 페이지 제목 -->
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 text-shadow">
+                    <span class="text-red-500">뱀피르</span> 론칭까지 남은시간
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 md:mb-12 text-shadow">
+                    2025년 8월 26일 12:00:00
+                </p>
+
+                <!-- 카운트다운 타이머 컨테이너 -->
+                <div id="countdown-launch" class="flex flex-wrap justify-center gap-4 md:gap-6">
+                    <!-- 일(Days) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="days-launch" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">일</span>
+                    </div>
+                    <!-- 시간(Hours) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="hours-launch" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">시간</span>
+                    </div>
+                    <!-- 분(Minutes) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="minutes-launch" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">분</span>
+                    </div>
+                    <!-- 초(Seconds) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="seconds-launch" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">초</span>
+                    </div>
+                </div>
+
+                <!-- 카운트다운 종료 시 메시지 (초기에는 숨김) -->
+                <div id="expired-message-launch" class="hidden mt-12">
+                    <h2 class="text-4xl font-bold text-green-400 text-shadow">론칭되었습니다!</h2>
+                </div>
+            </div>
+
+            <!-- 사전 캐릭터 생성 카운트다운 -->
+            <div class="text-center">
+                <!-- 페이지 제목 -->
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 text-shadow">
+                    사전 캐릭터 생성까지
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 md:mb-12 text-shadow">
+                    2025년 8월 25일 12:00:00
+                </p>
+
+                <!-- 카운트다운 타이머 컨테이너 -->
+                <div id="countdown-pre" class="flex flex-wrap justify-center gap-4 md:gap-6">
+                    <!-- 일(Days) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="days-pre" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">일</span>
+                    </div>
+                    <!-- 시간(Hours) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="hours-pre" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">시간</span>
+                    </div>
+                    <!-- 분(Minutes) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="minutes-pre" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">분</span>
+                    </div>
+                    <!-- 초(Seconds) -->
+                    <div class="timer-box bg-gray-800 bg-opacity-80 p-4 rounded-lg shadow-2xl text-center">
+                        <span id="seconds-pre" class="text-5xl md:text-7xl font-black tracking-tighter">0</span>
+                        <span class="block text-sm md:text-base text-gray-400 uppercase mt-1">초</span>
+                    </div>
+                </div>
+
+                <!-- 카운트다운 종료 시 메시지 (초기에는 숨김) -->
+                <div id="expired-message-pre" class="hidden mt-12">
+                    <h2 class="text-4xl font-bold text-green-400 text-shadow">사전 캐릭터 생성이 시작되었습니다!</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 론칭 카운트다운 로직 ---
+        const countdownDateLaunch = new Date("2025-08-26T12:00:00").getTime();
+        const daysElLaunch = document.getElementById('days-launch');
+        const hoursElLaunch = document.getElementById('hours-launch');
+        const minutesElLaunch = document.getElementById('minutes-launch');
+        const secondsElLaunch = document.getElementById('seconds-launch');
+        const countdownContainerLaunch = document.getElementById('countdown-launch');
+        const expiredMessageLaunch = document.getElementById('expired-message-launch');
+
+        const intervalLaunch = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDateLaunch - now;
+
+            if (distance < 0) {
+                clearInterval(intervalLaunch);
+                countdownContainerLaunch.classList.add('hidden');
+                expiredMessageLaunch.classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysElLaunch.innerText = days;
+            hoursElLaunch.innerText = hours < 10 ? '0' + hours : hours;
+            minutesElLaunch.innerText = minutes < 10 ? '0' + minutes : minutes;
+            secondsElLaunch.innerText = seconds < 10 ? '0' + seconds : seconds;
+        }, 1000);
+
+        // --- 사전 캐릭터 생성 카운트다운 로직 ---
+        const countdownDatePre = new Date("2025-08-25T12:00:00").getTime();
+        const daysElPre = document.getElementById('days-pre');
+        const hoursElPre = document.getElementById('hours-pre');
+        const minutesElPre = document.getElementById('minutes-pre');
+        const secondsElPre = document.getElementById('seconds-pre');
+        const countdownContainerPre = document.getElementById('countdown-pre');
+        const expiredMessagePre = document.getElementById('expired-message-pre');
+
+        const intervalPre = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDatePre - now;
+
+            if (distance < 0) {
+                clearInterval(intervalPre);
+                countdownContainerPre.classList.add('hidden');
+                expiredMessagePre.classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysElPre.innerText = days;
+            hoursElPre.innerText = hours < 10 ? '0' + hours : hours;
+            minutesElPre.innerText = minutes < 10 ? '0' + minutes : minutes;
+            secondsElPre.innerText = seconds < 10 ? '0' + seconds : seconds;
+        }, 1000);
+    </script>
+
+</body>
+</html>
